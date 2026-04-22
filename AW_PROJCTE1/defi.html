@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un any de records | Miamor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-red: #450a0a;
+            --rose-dark: #881337;
+            --soft-pink: #fbcfe8;
+            --cream: #fff5f5;
+        }
+
+        body {
+            margin: 0;
+            /* FONS FIX AMB LA IMATGE DEL RAM */
+            background-image: url('fotos/ramroses.JPG');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            color: var(--soft-pink);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Capa fosca global perquè el text es llegeixi bé */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        /* PÈTALS CAIENT DEL CEL */
+        #petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+        .petal { position: absolute; background: var(--rose-dark); border-radius: 150% 0 150% 0; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); } 100% { transform: translateY(110vh) rotate(360deg); } }
+
+        header { text-align: center; padding: 60px 20px; position: relative; }
+        header h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: var(--cream); text-shadow: 2px 2px 10px black; margin-bottom: 20px; }
+
+        /* CONTADOR */
+        .counter-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        .counter-box {
+            background: rgba(69, 10, 10, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--rose-dark);
+            min-width: 80px;
+            text-align: center;
+        }
+        .counter-box span { display: block; font-size: 2rem; font-weight: 600; color: white; }
+        .counter-box label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; color: var(--soft-pink); }
+
+        /* SECCIÓ COLLAGE DESORDENAT */
+        .collage-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 1800px;
+            margin: 0 auto;
+            padding: 50px 0;
+        }
+
+        .polaroid {
+            position: absolute;
+            background: white;
+            padding: 15px 15px 40px 15px;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            transition: 0.5s ease;
+            max-width: 250px;
+            z-index: 10;
+        }
+
+        .polaroid img {
+            width: 100%; height: auto; display: block;
+            filter: grayscale(20%); transition: 0.3s;
+        }
+
+        .polaroid h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #333;
+            margin: 15px 0 0 0;
+            text-align: center;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important;
+            z-index: 200;
+            box-shadow: 0 15px 50px rgba(0,0,0,1);
+        }
+        .polaroid:hover img { filter: grayscale(0%); }
+
+        /* POSICIONS */
+        .p1 { top: 5%; left: 40%; transform: rotate(-3deg); }
+        .p2 { top: 12%; left: 15%; transform: rotate(5deg); }
+        .p3 { top: 15%; left: 65%; transform: rotate(-2deg); }
+        .p4 { top: 25%; left: 5%; transform: rotate(4deg); }
+        .p5 { top: 28%; left: 35%; transform: rotate(-1deg); }
+        .p6 { top: 35%; left: 60%; transform: rotate(6deg); }
+        .p7 { top: 42%; left: 18%; transform: rotate(-3deg); }
+        .p8 { top: 48%; left: 45%; transform: rotate(2deg); }
+        .p9 { top: 55%; left: 5%; transform: rotate(-4deg); }
+        .p10 { top: 60%; left: 68%; transform: rotate(5deg); }
+        .p11 { top: 68%; left: 12%; transform: rotate(-2deg); }
+        .p12 { top: 75%; left: 40%; transform: rotate(3deg); }
+        .p13 { top: 82%; left: 15%; transform: rotate(-1deg); }
+        .p14 { top: 88%; left: 55%; transform: rotate(0deg); }
+
+        @media screen and (max-width: 600px) {
+            .collage-container { height: auto; display: flex; flex-direction: column; align-items: center; }
+            .polaroid { position: relative; margin: 20px 0; max-width: 90%; left: 0 !important; top: 0 !important; transform: rotate(0deg) !important; }
+            .counter-container { gap: 10px; }
+            .counter-box { min-width: 65px; padding: 10px; }
+            .counter-box span { font-size: 1.4rem; }
+        }
+
+        .letter-section { display: flex; justify-content: center; align-items: center; padding: 100px 20px; }
+        .letter-content {
+            width: 90%; max-width: 700px;
+            background: rgba(255, 250, 250, 0.98);
+            backdrop-filter: blur(10px);
+            color: #1a1a1a; padding: 40px;
+            border-radius: 2px; box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            font-family: 'Playfair Display', serif; line-height: 1.8; text-align: justify;
+        }
+
+        footer { text-align: center; padding: 80px; font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--rose-dark); }
+    </style>
+</head>
+<body>
+
+    <div id="petals"></div>
+
+    <header>
+        <p style="letter-spacing: 5px; text-transform: uppercase; font-size: 0.8rem; opacity: 0.7;">365 dies al teu costat</p>
+        <h1>El nostre any</h1>
+        
+        <div class="counter-container" id="timer">
+            <div class="counter-box">
+                <span id="days">0</span>
+                <label>Dies</label>
+            </div>
+            <div class="counter-box">
+                <span id="hours">0</span>
+                <label>Hores</label>
+            </div>
+            <div class="counter-box">
+                <span id="mins">0</span>
+                <label>Min</label>
+            </div>
+            <div class="counter-box">
+                <span id="secs">0</span>
+                <label>Seg</label>
+            </div>
+        </div>
+    </header>
+
+    <div class="collage-container" id="collage"></div>
+
+    <div class="letter-section">
+        <div class="letter-content">
+            <h2 style="font-family: 'Dancing Script'; color: var(--rose-dark);">Hola, miamor,</h2>
+            <p>Avui no és un dia qualsevol. Avui fa exactament un any que sa lluna, es destí, o sa sort de sa meva vida, te va posar davant jo. I si te dic sa veritat, me costa creure que només hagi passat un any, perquè sent que te conec de tota sa vida, però a la vegada sent aquells nirvis de sa primera setmana cada vegada que te veig.</p>
+            <p>Fa un any t’escrivia que eres sa peça que em faltava per completar es mecanisme, sa darrera peça des puzle. Avui, 365 dies després, m’adon que no només vares completar es puzle, sinó que vares pintar tot es quadre de colors que jo ni sabia que existien.</p>
+            <p>Hem passat de tot: rialles, plorades d’alegria, xerrades fins tard, sa distància, els exàmens de sele... i aquí seguim. M’has ensenyat que s’amor de veres no és no tenir problemes, sinó saber que, quan n'hi ha, sa millor solució sempre és agafar-te sa mà.</p>
+            <p>M'he posat a rellegir tot lo que t'he escrit durant aquests dotze mesos i m'he adonat que es meus sentiments no han canviat, simplement s'han fet mes grans. Encara record quan te deia que:</p>
+            <blockquote style="border-left: 3px solid var(--rose-dark); padding-left: 15px; font-style: italic; color: var(--rose-dark);">
+                “Ets s’engranatge per completar es mecanisme.”<br>
+                “Ets sa primera persona que m’ha fet ser jo, en Miquel, i que ha tret a nen Miquelet.”<br>
+                “Ets es meu Lugar Seguro, el meu hogar i sa meva família.”
+            </blockquote>
+            <p>Tot això avui cobra més sentit que mai. Però lo millor de tot, miamor, no és lo que hem viscut, sinó tot lo que ens queda per davant. Aquest any només ha estat el primer capítol de sa nostra història. Me mor de ganes de seguir sumant moments, de fer realitat tots els plans que hem xerrat, de veure’t créixer i complir els teus somnis...</p>
+            <p>T’estim amb locura, miamor. Per molts d’anys més sent s'engranatge que fa que tot funcioni i sa persona que me fa ser millor cada dia.</p>
+            <p style="text-align: right; font-family: 'Dancing Script'; font-size: 1.8rem;">D’es teu cukito ❤️</p>
+        </div>
+    </div>
+
+    <footer>Per sempre, miamor.</footer>
+
+    <script>
+        // CONFIGURACIÓ CONTADOR (Data: 23 d'abril de 2025)
+        const startDate = new Date("April 23, 2025 00:00:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = d;
+            document.getElementById("hours").innerText = h;
+            document.getElementById("mins").innerText = m;
+            document.getElementById("secs").innerText = s;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // CONFIGURACIÓ DE LES FOTOS
+        const moments = [
+            { fitxer: "marzo2025.JPG", label: "Març 2025", pos: "p1" },
+            { fitxer: "abril2025.JPG", label: "Abril 2025", pos: "p2" },
+            { fitxer: "mayo2025.jpg", label: "Maig 2025", pos: "p3" },
+            { fitxer: "junio2025.JPG", label: "Juny 2025", pos: "p4" },
+            { fitxer: "julio2025.jpg", label: "Juliol 2025", pos: "p5" },
+            { fitxer: "agosto2025.JPG", label: "Agost 2025", pos: "p6" },
+            { fitxer: "septiembre2025.jpg", label: "Setembre 2025", pos: "p7" },
+            { fitxer: "octubre2025.JPG", label: "Octubre 2025", pos: "p8" },
+            { fitxer: "noviembre2025.JPG", label: "Novembre 2025", pos: "p9" },
+            { fitxer: "diciembre2025.JPG", label: "Desembre 2025", pos: "p10" },
+            { fitxer: "enero2026.jpg", label: "Gener 2026", pos: "p11" },
+            { fitxer: "febrero2026.jpg", label: "Febrer 2026", pos: "p12" },
+            { fitxer: "marzo2026.JPG", label: "Març 2026", pos: "p13" },
+            { fitxer: "abril2026.jpg", label: "Abril 2026", pos: "p14" }
+        ];
+
+        const collage = document.getElementById('collage');
+        moments.forEach(m => {
+            const div = document.createElement('div');
+            div.className = `polaroid ${m.pos}`;
+            div.innerHTML = `
+                <img src="fotos/${m.fitxer}" alt="${m.label}">
+                <h3>${m.label}</h3>
+            `;
+            collage.appendChild(div);
+        });
+
+        // GENERADOR DE PÈTALS
+        function createPetal() {
+            const container = document.getElementById('petals');
+            const p = document.createElement('div');
+            p.className = 'petal';
+            const size = Math.random() * 12 + 8 + 'px';
+            p.style.width = size; p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = Math.random() * 3 + 5 + 's';
+            p.style.opacity = Math.random() * 0.5 + 0.3;
+            container.appendChild(p);
+            setTimeout(() => p.remove(), 8000);
+        }
+        setInterval(createPetal, 400);
+    </script>
+</body>
+</html>
